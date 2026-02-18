@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winter Wonderland</title>
+
+<style>
+/* ===== BASIC STYLES ===== */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #eef7ff;
+  color: #033;
+}
+
+header {
+  background: #0077b6;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+section {
+  padding: 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+h2 {
+  color: #005f73;
+}
+
+/* ===== ACTIVITIES ===== */
+.activities {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.activity {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  width: 30%;
+  box-shadow: 0 0 5px #aaa;
+}
+
+/* ===== TABLE ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th, td {
+  border: 1px solid #aaa;
+  padding: 10px;
+  text-align: center;
+}
+
+th {
+  background: #90dbf4;
+}
+
+/* ===== GALLERY ===== */
+.gallery {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gallery img {
+  width: 200px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* ===== FORM ===== */
+form {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 400px;
+}
+
+input, textarea, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+button {
+  background: #0077b6;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+/* ===== SNOWFLAKES ===== */
+.snowflake {
+  position: fixed;
+  top: -10px;
+  color: white;
+  font-size: 18px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+footer {
+  background: #0077b6;
+  color: white;
+  text-align: center;
+  padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>❄️ Winter Wonderland ❄️</h1>
+  <p>Enjoy the beauty of winter</p>
+</header>
+
+<!-- ACTIVITIES -->
+<section>
+  <h2>⛄ Fun Winter Activities</h2>
+  <div class="activities">
+    <div class="activity">
+      <h3>Build a Snowman</h3>
+      <p>Create a snow friend with carrots and scarves.</p>
+    </div>
+    <div class="activity">
+      <h3>Ice Skating</h3>
+      <p>Glide smoothly on frozen lakes and rinks.</p>
+    </div>
+    <div class="activity">
+      <h3>Snowball Fight</h3>
+      <p>Fun outdoor winter game with friends.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TABLE -->
+<section>
+  <h2>❄️ Winter Facts & Holidays</h2>
+  <table>
+    <tr>
+      <th>Country</th>
+      <th>Holiday</th>
+      <th>Fact</th>
+    </tr>
+    <tr>
+      <td>Canada</td>
+      <td>Winterlude</td>
+      <td>Ice skating festival</td>
+    </tr>
+    <tr>
+      <td>Japan</td>
+      <td>Sapporo Festival</td>
+      <td>Snow sculptures</td>
+    </tr>
+    <tr>
+      <td>Sweden</td>
+      <td>St Lucia Day</td>
+      <td>Festival of lights</td>
+    </tr>
+  </table>
+</section>
+
+<!-- GALLERY -->
+<section>
+  <h2>🦊 Winter Gallery</h2>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1548365328-9f547fb095b8" onclick="showImageInfo()">
+    <img src="https://images.unsplash.com/photo-1489587025047-4d9a9a5a5a4c" onclick="showImageInfo()">
+    <img src="https://images.unsplash.com/photo-1608889175453-d6a10ff4bbce" onclick="showImageInfo()">
+  </div>
+</section>
+
+<!-- FORM -->
+<section>
+  <h2>📩 Share Your Winter Story</h2>
+  <form onsubmit="return validateForm()">
+    <input type="text" id="name" placeholder="Your Name">
+    <textarea id="story" placeholder="Your winter story"></textarea>
+    <button type="submit">Submit</button>
+    <p id="msg"></p>
+  </form>
+</section>
+
+<!-- HOSTING -->
+<section>
+  <h2>🌐 Website Hosting</h2>
+  <p>
+    This website can be hosted for free using platforms like
+    <b>GitHub Pages, Netlify, or Vercel</b>.
+    Simply upload your HTML file and share the link.
+  </p>
+</section>
+
+<footer>
+  <p>❄️ Winter Wonderland © 2025 ❄️</p>
+</footer>
+
+<script>
+// ===== JAVASCRIPT OBJECT =====
+const winterInfo = {
+  season: "Winter",
+  temperature: "Cold",
+  funLevel: "High"
+};
+
+// ===== FORM VALIDATION WITH TRY-CATCH =====
+function validateForm() {
+  try {
+    let name = document.getElementById("name").value;
+    let story = document.getElementById("story").value;
+
+    if (name === "" || story === "") {
+      throw "All fields are required!";
+    }
+
+    document.getElementById("msg").style.color = "green";
+    document.getElementById("msg").innerText =
+      "Thank you for sharing your story ❄️";
+    return false;
+
+  } catch (error) {
+    document.getElementById("msg").style.color = "red";
+    document.getElementById("msg").innerText = error;
+    return false;
+  }
+}
+
+// ===== IMAGE INTERACTION =====
+function showImageInfo() {
+  alert("Beautiful winter scene ❄️");
+}
+
+// ===== SNOW ANIMATION =====
+function createSnow() {
+  let snow = document.createElement("div");
+  snow.className = "snowflake";
+  snow.innerHTML = "❄";
+  snow.style.left = Math.random() * window.innerWidth + "px";
+  snow.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.body.appendChild(snow);
+
+  setTimeout(() => snow.remove(), 5000);
+}
+
+setInterval(createSnow, 300);
+</script>
+
+</body>
+</html>
